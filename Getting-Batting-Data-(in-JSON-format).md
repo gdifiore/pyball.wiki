@@ -1,4 +1,3 @@
-# Getting Batting Data (in JSON format)
 In order to get batting data, we'll be using functions found in `batting_stats.py` and `playerid_lookup.py`.
 
 First create a new file or open the python console and import pyball.
