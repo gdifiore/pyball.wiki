@@ -334,4 +334,4 @@ And if that JSON is formatted it looks like:
 ]
 ```
 
-now you can parse the JSON however you want using the `json` python module!
+[Now you can parse the JSON using the python json module.](https://github.com/SummitCode/pyball/wiki/Parsing-Data)
