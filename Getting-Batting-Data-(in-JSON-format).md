@@ -1,6 +1,6 @@
 In order to get batting data, we'll be using functions found in `batting_stats.py` and `playerid_lookup.py`.
 
-First create a new file or open the python console and import pyball.
+First, create a new file or open the python console and import pyball.
 
 ```python
 import pyball
@@ -175,4 +175,4 @@ And if that JSON is formatted it looks like:
 ]
 ```
 
-now you can parse the JSON however you want using the `json` python module!
+[Now you can parse the JSON using the python `json` module.](https://github.com/SummitCode/pyball/wiki/Parsing-Data)
