@@ -1,1 +1,337 @@
-Coming Soon...
+In order to get pitching data, we'll be using functions found in `pitching_stats.py` and `playerid_lookup.py`.
+
+First create a new file or open the python console and import pyball.
+
+```python
+import pyball
+```
+Now we need to find the baseball-reference id for the player we're searching. Let's use [Corey Kluber](https://www.baseball-reference.com/players/k/klubeco01.shtml) as our example.
+
+```python
+pyball.playerid_lookup("Kluber", "Corey")
+```
+After a brief minute it should come up with this result:
+```
+Gathering player lookup table. This may take a moment.  
+  name_last name_first  key_bbref  mlb_played_first  mlb_played_last
+0    kluber      corey  klubeco01            2011.0           2018.0
+```
+So we're looking for the `key_bbref` which in this case is `lindofr01`.
+Now we need the url of baseball-reference.com that points to Lindor's stats. Use the `makeURL` function in `utils.py` to do this
+```python
+url = pyball.makeURL("klubeco01")
+```
+and the result should be:
+```python
+'https://www.baseball-reference.com/players/k/klubeco01.shtml'
+```
+
+Now we need to parse the HTML of the page, get the batting stats table and make it into JSON.
+First call the `url_to_beautiful_soup` function from `batting_stats.py` (we can reuse this function for pitching stats)
+```python
+soup = pyball.url_to_beautiful_soup(url) # url is the one that was made with `pyball.makeURL`
+```
+Now lets parse the HTML and make the output valid JSON
+```python
+json = pyball.toValidJSON(str(pyball.pitching_stats_from_soup(soup)))
+```
+Now if you print the JSON you'll get
+```python
+>>> print(json)
+[{"Age": "25", "Team": "CLE", "League": "AL", "W": "0", "L": "0", "Win-Loss Percentage": "", "ERA": "8.31", "G": "3", "GS": "0", "Games Finished": "2", "CG": "0", "SHO": "0", "SV": "0", "IP": "4.1", "H": "4", "ER": "4", "HR": "0", "BB": "3", "IBB": "0", "SO": "5", "HBP": "2", "BK": "0", "WP": "1", "BF": "25", "ERA+": "51", "FIP": "4.18", "WHIP": "2.077", "H9": "12.5", "HR9": "0.0", "BB9": "6.2", "SO9": "10.4", "SO/W": "1.67", "Awards": "", "Year": "2011"}, {"Age": "26", "Team": "CLE", "League": "AL", "W": "2", "L": "5", "Win-Loss Percentage": ".286", "ERA": "5.14", "G": "12", "GS": "12", "Games Finished": "0", "CG": "0", "SHO": "0", "SV": "0", "IP": "63.0", "H": "44", "ER": "36", "HR": "9", "BB": "18", "IBB": "0", "SO": "54", "HBP": "4", "BK": "0", "WP": "2", "BF": "281", "ERA+": "76", "FIP": "4.29", "WHIP": "1.492", "H9": "10.9", "HR9": "1.3", "BB9": "2.6", "SO9": "7.7", "SO/W": "3.00", "Awards": "", "Year": "2012"}, {"Age": "27", "Team": "CLE", "League": "AL", "W": "11", "L": "5", "Win-Loss Percentage": ".688", "ERA": "3.85", "G": "26", "GS": "24", "Games Finished": "1", "CG": "0", "SHO": "0", "SV": "0", "IP": "147.1", "H": "67", "ER": "63", "HR": "15", "BB": "33", "IBB": "0", "SO": "136", "HBP": "5", "BK": "0", "WP": "1", "BF": "608", "ERA+": "99", "FIP": "3.30", "WHIP": "1.262", "H9": "9.3", "HR9": "0.9", "BB9": "2.0", "SO9": "8.3", "SO/W": "4.12", "Awards": "", "Year": "2013"}, {"Age": "28", "Team": "CLE", "League": "AL", "W": "18", "L": "9", "Win-Loss Percentage": ".667", "ERA": "2.44", "G": "34", "GS": "34", "Games Finished": "0", "CG": "3", "SHO": "1", "SV": "0", "IP": "235.2", "H": "72", "ER": "64", "HR": "14", "BB": "51", "IBB": "3", "SO": "269", "HBP": "6", "BK": "0", "WP": "3", "BF": "951", "ERA+": "160", "FIP": "2.35", "WHIP": "1.095", "H9": "7.9", "HR9": "0.5", "BB9": "1.9", "SO9": "10.3", "SO/W": "5.27", "Awards": "CYA-1,MVP-11", "Year": "2014"}, {"Age": "29", "Team": "CLE", "League": "AL", "W": "9", "L": "16", "Win-Loss Percentage": ".360", "ERA": "3.49", "G": "32", "GS": "32", "Games Finished": "0", "CG": "4", "SHO": "0", "SV": "0", "IP": "222.0", "H": "92", "ER": "86", "HR": "22", "BB": "45", "IBB": "3", "SO": "245", "HBP": "11", "BK": "1", "WP": "6", "BF": "886", "ERA+": "123", "FIP": "2.97", "WHIP": "1.054", "H9": "7.7", "HR9": "0.9", "BB9": "1.8", "SO9": "9.9", "SO/W": "5.44", "Awards": "CYA-9", "Year": "2015"}, {"Age": "30", "Team": "CLE", "League": "AL", "W": "18", "L": "9", "Win-Loss Percentage": ".667", "ERA": "3.14", "G": "32", "GS": "32", "Games Finished": "0", "CG": "3", "SHO": "2", "SV": "0", "IP": "215.0", "H": "82", "ER": "75", "HR": "22", "BB": "57", "IBB": "1", "SO": "227", "HBP": "7", "BK": "1", "WP": "5", "BF": "860", "ERA+": "144", "FIP": "3.26", "WHIP": "1.056", "H9": "7.1", "HR9": "0.9", "BB9": "2.4", "SO9": "9.5", "SO/W": "3.98", "Awards": "AS,CYA-3,MVP-19", "Year": "2016"}, {"Age": "31", "Team": "CLE", "League": "AL", "W": "18", "L": "4", "Win-Loss Percentage": ".818", "ERA": "2.25", "G": "29", "GS": "29", "Games Finished": "0", "CG": "5", "SHO": "3", "SV": "0", "IP": "203.2", "H": "56", "ER": "51", "HR": "21", "BB": "36", "IBB": "2", "SO": "265", "HBP": "5", "BK": "0", "WP": "4", "BF": "777", "ERA+": "206", "FIP": "2.50", "WHIP": "0.869", "H9": "6.2", "HR9": "0.9", "BB9": "1.6", "SO9": "11.7", "SO/W": "7.36", "Awards": "AS,CYA-1,MVP-7", "Year": "2017"}, {"Age": "32", "Team": "CLE", "League": "AL", "W": "13", "L": "6", "Win-Loss Percentage": ".684", "ERA": "2.79", "G": "22", "GS": "22", "Games Finished": "0", "CG": "1", "SHO": "0", "SV": "0", "IP": "145.0", "H": "51", "ER": "45", "HR": "20", "BB": "19", "IBB": "0", "SO": "139", "HBP": "1", "BK": "0", "WP": "2", "BF": "561", "ERA+": "160", "FIP": "3.46", "WHIP": "0.945", "H9": "7.3", "HR9": "1.2", "BB9": "1.2", "SO9": "8.6", "SO/W": "7.32", "Awards": "AS", "Year": "2018"}]
+```
+And if that JSON is formatted it looks like:
+```json
+[
+   {
+      "Age":"25",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"0",
+      "L":"0",
+      "Win-Loss Percentage":"",
+      "ERA":"8.31",
+      "G":"3",
+      "GS":"0",
+      "Games Finished":"2",
+      "CG":"0",
+      "SHO":"0",
+      "SV":"0",
+      "IP":"4.1",
+      "H":"4",
+      "ER":"4",
+      "HR":"0",
+      "BB":"3",
+      "IBB":"0",
+      "SO":"5",
+      "HBP":"2",
+      "BK":"0",
+      "WP":"1",
+      "BF":"25",
+      "ERA+":"51",
+      "FIP":"4.18",
+      "WHIP":"2.077",
+      "H9":"12.5",
+      "HR9":"0.0",
+      "BB9":"6.2",
+      "SO9":"10.4",
+      "SO/W":"1.67",
+      "Awards":"",
+      "Year":"2011"
+   },
+   {
+      "Age":"26",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"2",
+      "L":"5",
+      "Win-Loss Percentage":".286",
+      "ERA":"5.14",
+      "G":"12",
+      "GS":"12",
+      "Games Finished":"0",
+      "CG":"0",
+      "SHO":"0",
+      "SV":"0",
+      "IP":"63.0",
+      "H":"44",
+      "ER":"36",
+      "HR":"9",
+      "BB":"18",
+      "IBB":"0",
+      "SO":"54",
+      "HBP":"4",
+      "BK":"0",
+      "WP":"2",
+      "BF":"281",
+      "ERA+":"76",
+      "FIP":"4.29",
+      "WHIP":"1.492",
+      "H9":"10.9",
+      "HR9":"1.3",
+      "BB9":"2.6",
+      "SO9":"7.7",
+      "SO/W":"3.00",
+      "Awards":"",
+      "Year":"2012"
+   },
+   {
+      "Age":"27",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"11",
+      "L":"5",
+      "Win-Loss Percentage":".688",
+      "ERA":"3.85",
+      "G":"26",
+      "GS":"24",
+      "Games Finished":"1",
+      "CG":"0",
+      "SHO":"0",
+      "SV":"0",
+      "IP":"147.1",
+      "H":"67",
+      "ER":"63",
+      "HR":"15",
+      "BB":"33",
+      "IBB":"0",
+      "SO":"136",
+      "HBP":"5",
+      "BK":"0",
+      "WP":"1",
+      "BF":"608",
+      "ERA+":"99",
+      "FIP":"3.30",
+      "WHIP":"1.262",
+      "H9":"9.3",
+      "HR9":"0.9",
+      "BB9":"2.0",
+      "SO9":"8.3",
+      "SO/W":"4.12",
+      "Awards":"",
+      "Year":"2013"
+   },
+   {
+      "Age":"28",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"18",
+      "L":"9",
+      "Win-Loss Percentage":".667",
+      "ERA":"2.44",
+      "G":"34",
+      "GS":"34",
+      "Games Finished":"0",
+      "CG":"3",
+      "SHO":"1",
+      "SV":"0",
+      "IP":"235.2",
+      "H":"72",
+      "ER":"64",
+      "HR":"14",
+      "BB":"51",
+      "IBB":"3",
+      "SO":"269",
+      "HBP":"6",
+      "BK":"0",
+      "WP":"3",
+      "BF":"951",
+      "ERA+":"160",
+      "FIP":"2.35",
+      "WHIP":"1.095",
+      "H9":"7.9",
+      "HR9":"0.5",
+      "BB9":"1.9",
+      "SO9":"10.3",
+      "SO/W":"5.27",
+      "Awards":"CYA-1,MVP-11",
+      "Year":"2014"
+   },
+   {
+      "Age":"29",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"9",
+      "L":"16",
+      "Win-Loss Percentage":".360",
+      "ERA":"3.49",
+      "G":"32",
+      "GS":"32",
+      "Games Finished":"0",
+      "CG":"4",
+      "SHO":"0",
+      "SV":"0",
+      "IP":"222.0",
+      "H":"92",
+      "ER":"86",
+      "HR":"22",
+      "BB":"45",
+      "IBB":"3",
+      "SO":"245",
+      "HBP":"11",
+      "BK":"1",
+      "WP":"6",
+      "BF":"886",
+      "ERA+":"123",
+      "FIP":"2.97",
+      "WHIP":"1.054",
+      "H9":"7.7",
+      "HR9":"0.9",
+      "BB9":"1.8",
+      "SO9":"9.9",
+      "SO/W":"5.44",
+      "Awards":"CYA-9",
+      "Year":"2015"
+   },
+   {
+      "Age":"30",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"18",
+      "L":"9",
+      "Win-Loss Percentage":".667",
+      "ERA":"3.14",
+      "G":"32",
+      "GS":"32",
+      "Games Finished":"0",
+      "CG":"3",
+      "SHO":"2",
+      "SV":"0",
+      "IP":"215.0",
+      "H":"82",
+      "ER":"75",
+      "HR":"22",
+      "BB":"57",
+      "IBB":"1",
+      "SO":"227",
+      "HBP":"7",
+      "BK":"1",
+      "WP":"5",
+      "BF":"860",
+      "ERA+":"144",
+      "FIP":"3.26",
+      "WHIP":"1.056",
+      "H9":"7.1",
+      "HR9":"0.9",
+      "BB9":"2.4",
+      "SO9":"9.5",
+      "SO/W":"3.98",
+      "Awards":"AS,CYA-3,MVP-19",
+      "Year":"2016"
+   },
+   {
+      "Age":"31",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"18",
+      "L":"4",
+      "Win-Loss Percentage":".818",
+      "ERA":"2.25",
+      "G":"29",
+      "GS":"29",
+      "Games Finished":"0",
+      "CG":"5",
+      "SHO":"3",
+      "SV":"0",
+      "IP":"203.2",
+      "H":"56",
+      "ER":"51",
+      "HR":"21",
+      "BB":"36",
+      "IBB":"2",
+      "SO":"265",
+      "HBP":"5",
+      "BK":"0",
+      "WP":"4",
+      "BF":"777",
+      "ERA+":"206",
+      "FIP":"2.50",
+      "WHIP":"0.869",
+      "H9":"6.2",
+      "HR9":"0.9",
+      "BB9":"1.6",
+      "SO9":"11.7",
+      "SO/W":"7.36",
+      "Awards":"AS,CYA-1,MVP-7",
+      "Year":"2017"
+   },
+   {
+      "Age":"32",
+      "Team":"CLE",
+      "League":"AL",
+      "W":"13",
+      "L":"6",
+      "Win-Loss Percentage":".684",
+      "ERA":"2.79",
+      "G":"22",
+      "GS":"22",
+      "Games Finished":"0",
+      "CG":"1",
+      "SHO":"0",
+      "SV":"0",
+      "IP":"145.0",
+      "H":"51",
+      "ER":"45",
+      "HR":"20",
+      "BB":"19",
+      "IBB":"0",
+      "SO":"139",
+      "HBP":"1",
+      "BK":"0",
+      "WP":"2",
+      "BF":"561",
+      "ERA+":"160",
+      "FIP":"3.46",
+      "WHIP":"0.945",
+      "H9":"7.3",
+      "HR9":"1.2",
+      "BB9":"1.2",
+      "SO9":"8.6",
+      "SO/W":"7.32",
+      "Awards":"AS",
+      "Year":"2018"
+   }
+]
+```
+
+now you can parse the JSON however you want using the `json` python module!
