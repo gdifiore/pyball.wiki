@@ -20,7 +20,7 @@ batting_average = parsed_json[3]["BA"]
 ```
 So we're parsing the JSON so we get the Batting Average (BA) in from his 3rd year (in the 3rd set of curly braces {})
 
-And if we print that we should get ".291"
+And if we print that we should get .291
 ```python
 >>> print(batting_average)
 .291
