@@ -15,12 +15,12 @@ parsed_json = json.loads(json_data)
 ```
 Now we can get any data we want from the json. Let's get Lindor's batting average from 2017.
 ```python
-batting_average = parsed_json[3]["BA"]
+batting_average = parsed_json[2]["BA"]
 ```
-So we're parsing the JSON so we get the Batting Average (BA) in from his 3rd year (in the 3rd set of curly braces {})
+So we're parsing the JSON so we get the Batting Average (BA) in from his 3rd year (because arrays start at 0 remember?)
 
-And if we print that we should get .291
+And if we print that we should get .273
 ```python
 >>> print(batting_average)
-.291
+.273
 ```
