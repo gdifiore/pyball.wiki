@@ -20,11 +20,14 @@ First call the `url_to_beautiful_soup` function from `batting_stats.py`
 ```python
 soup = pyball.url_to_beautiful_soup(url) # url is the one that was made with `pyball.makeURL`
 ```
-Now lets parse the HTML and make the output valid JSON
+Now lets parse the HTML and print a `pandas` table
 ```python
-json = pyball.stats_to_json(pyball.get_player_pitching_stats(soup, 'all'))
+table = pyball.get_team_batting_stats(soup, 'all')
 ```
-
-Then you will get valid JSON data of the team's batting data!
+And once we have that table, we can turn it into JSON with
+```python
+json = pyball.stats_to_json(table)
+```
+Then you will have valid JSON data of the team's batting data!
 
 [Now you can parse the JSON using the python `json` module.](https://github.com/SummitCode/pyball/wiki/Parsing-Data)
