@@ -1,4 +1,4 @@
-In order to get batting data, we'll be using functions found in `team_batting_stats.py` and `playerid_lookup.py`.
+In order to get team batting data, we'll be using functions found in `team_batting_stats.py`.
 
 First, create a new file or open the python console and import pyball.
 
