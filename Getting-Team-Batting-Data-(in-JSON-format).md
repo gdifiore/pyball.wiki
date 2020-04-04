@@ -22,7 +22,7 @@ soup = pyball.url_to_beautiful_soup(url) # url is the one that was made with `py
 ```
 Now lets parse the HTML and make the output valid JSON
 ```python
-json = pyball.stats_to_json(pyball.get_player_pitching_stats(soup, 'average'))
+json = pyball.stats_to_json(pyball.get_player_pitching_stats(soup, 'all'))
 ```
 
 Then you will get valid JSON data of the team's batting data!
