@@ -15,6 +15,6 @@ def stats_to_json(dataFrame)
 ```
 Turn pandas data frame into json
 ```python
-createTeamURL(team, year)
+def createTeamURL(team, year)
 ```
 Creates baseball-reference URL with the inputted shortened team name and the given year
